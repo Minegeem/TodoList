@@ -1,1 +1,119 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+body.dark-theme .mat-mdc-tab-group .mat-mdc-tab:not(.mat-mdc-tab-activated) .mdc-tab__text-label,
+body.dark-theme .mat-mdc-tab-group .mat-mdc-tab:not(.mat-mdc-tab-activated) .mdc-tab__text-label span {
+  color: #ffffff !important;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Variables de bascule : Mode Sombre Global
+   ========================================================================== */
+body.dark-theme {
+  --bg-card: #1e1e2e;
+  --bg-item: #252538;
+  --border-item: #31314d;
+  --text-main: #f8f8f2;
+  --text-sub: #a4a4c1;
+  --text-todo: #e2e8f0;
+  
+  background-color: #0f0f16 !important; /* Force le fond noir profond sur TOUTE la page */
+  color: #f8f8f2 !important;
+}
+
+/* ==========================================================================
+   Navigation & Header (Mode Sombre)
+   ========================================================================== */
+body.dark-theme header, 
+body.dark-theme .navbar,
+body.dark-theme .main-header { 
+  background-color: #151521 !important;
+  border-bottom: 1px solid #252538 !important; /* Une fine bordure pour séparer du fond */
+}
+
+/* Forcer les textes de la navbar à devenir blancs */
+body.dark-theme header span,
+body.dark-theme header div,
+body.dark-theme .navbar a {
+  color: #f8f8f2 !important;
+}
+
+body.dark-theme header .disabled-link, 
+body.dark-theme header .inactive-tab { 
+  color: #a4a4c1 !important;
+}
+
+body.dark-theme .theme-btn {
+  color: #ffffff !important; /* Rend l'icône soleil/lune bien blanche */
+}
+
+/* ==========================================================================
+   Formulaires & Inputs (Mode Sombre)
+   ========================================================================== */
+/* Correctif pour les champs de création de projets */
+body.dark-theme .create-project-zone .mat-mdc-form-field-label,
+body.dark-theme .create-project-zone input {
+  color: #ffffff !important;
+}
+
+body.dark-theme .create-project-zone .mdc-notched-outline__leading,
+body.dark-theme .create-project-zone .mdc-notched-outline__notch,
+body.dark-theme .create-project-zone .mdc-notched-outline__trailing {
+  border-color: #31314d !important; 
+}
+
+/* ==========================================================================
+   Composant Mat Button Toggle (Mode Sombre)
+   ========================================================================== */
+/* Conteneur du groupe */
+body.dark-theme mat-button-toggle-group {
+  border: 1px solid #31314d !important;
+  background-color: #1e1e2e !important;
+}
+
+/* Boutons par défaut (Non sélectionnés) */
+body.dark-theme ::ng-deep .mat-mdc-button-toggle {
+  background-color: #1e1e2e !important;
+  color: #f8f8f2 !important;
+}
+
+body.dark-theme mat-button-toggle {
+  background-color: #1e1e2e !important;
+  color: #a4a4c1 !important; 
+}
+
+/* Bouton actif (Sélectionné) */
+body.dark-theme ::ng-deep .mat-mdc-button-toggle-checked {
+  background-color: #31314d !important;
+  color: #ffffff !important; /* Texte blanc pur ultra visible */
+}
+
+/* Icône optionnelle à l'intérieur des boutons */
+body.dark-theme mat-button-toggle mat-icon {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Composant Mat Pseudo Checkbox Interne (Mode Sombre)
+   ========================================================================== */
+/* La boîte/bordure de la checkbox devient blanche translucide */
+body.dark-theme ::ng-deep .mat-pseudo-checkbox {
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Le fond du carré passe en blanc pur quand il est activé */
+body.dark-theme ::ng-deep .mat-pseudo-checkbox-checked {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Le petit trait en forme de "V" prend la couleur sombre du fond pour ressortir */
+body.dark-theme ::ng-deep .mat-pseudo-checkbox::after {
+  border-color: #ffffff !important;
+}
+
+body.dark-theme .create-project-zone .mat-mdc-form-field-label,
+body.dark-theme .create-project-zone .mdc-floating-label,
+body.dark-theme .create-project-zone .mdc-floating-label span {
+  color: rgba(255, 255, 255, 0.7) !important; /* Blanc légèrement transparent pour le placeholder */
+}

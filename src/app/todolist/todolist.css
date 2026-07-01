@@ -1,0 +1,209 @@
+/* ==========================================================================
+   1. STRUCTURE ET CONFIGURATION GÉNÉRALE
+   ========================================================================== */
+
+.todo-container {
+  max-width: 400px; /* Largeur compacte alignée sur la maquette */
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+/* Alignement et couleur par défaut du bouton de bascule de thème (Soleil/Lune) */
+.theme-toggle-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.theme-btn {
+  color: var(--text-sub);
+}
+
+/* Reset global pour enlever les bordures et carrés gris des boutons Angular Material */
+button[mat-icon-button] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+
+/* ==========================================================================
+   2. DESIGN DE LA CARTE DE PROJET (BLOC PRINCIPAL)
+   ========================================================================== */
+
+.project-card {
+  background-color: var(--bg-card); /* S'adapte dynamiquement au thème via styles.css */
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden; /* Obligatoire pour couper les angles vifs de l'en-tête */
+  margin-bottom: 24px;
+  border: 1px solid var(--border-item);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* En-tête sombre supérieur (Ex: "BOOKMARKLET") */
+.project-header {
+  background-color: #050c24; /* Bleu nuit/noir profond persistant */
+  padding: 20px 24px;
+  color: #ffffff;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-title {
+  font-size: 20px;
+  font-weight: 800; /* Style gras et imposant */
+  letter-spacing: 0.5px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.project-subtitle {
+  font-size: 13px;
+  color: #6c7a9c; /* Teinte bleutée atténuée pour le sous-titre */
+  display: block;
+  margin-top: 4px;
+}
+
+/* Bouton corbeille de l'en-tête */
+.delete-project-btn {
+  color: #6c7a9c !important;
+}
+
+.delete-project-btn:hover {
+  color: #ef4444 !important; /* Passe au rouge vif au survol */
+}
+
+
+/* ==========================================================================
+   3. DESIGN DES TÂCHES (CORPS DE LA CARTE)
+   ========================================================================== */
+
+.project-body {
+  background-color: var(--bg-card);
+}
+
+/* Ligne individuelle contenant une tâche */
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-item); /* Fine ligne de séparation horizontale */
+  transition: background-color 0.2s ease;
+}
+
+/* Effet de survol discret sur la ligne de tâche */
+.task-row:hover {
+  background-color: var(--bg-item);
+}
+
+.task-checkbox {
+  flex: 1;
+}
+
+/* Texte de la tâche (Ex: "Attente RSSI") */
+.task-label {
+  font-size: 15px;
+  font-weight: 600; /* Épaisseur moyenne comme sur la maquette */
+  color: var(--text-todo);
+  margin-left: 8px;
+}
+
+/* Bouton de suppression de la tâche (Petite croix) */
+.delete-task-btn {
+  color: #cbd5e1 !important;
+}
+
+.task-row:hover .delete-task-btn {
+  color: #94a3b8 !important;
+}
+
+/* Style appliqué quand la tâche est validée (cochée) */
+.task-done {
+  opacity: 0.5; /* Effet estompé */
+}
+
+.task-done .task-label {
+  text-decoration: line-through; /* Texte barré */
+}
+
+
+/* ==========================================================================
+   4. ZONE D'INSERTION "+ Ajouter une tâche" (Style minimaliste)
+   ========================================================================== */
+
+.add-task-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  gap: 12px;
+  color: #748da6; /* Couleur bleutée douce du bouton d'action */
+}
+
+.plus-icon {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Input d'écriture totalement invisible (pas de bordure, pas de boîte grise) */
+.minimal-input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 15px;
+  font-weight: 600;
+  color: #748da6;
+  width: 100%;
+  padding: 0;
+}
+
+.minimal-input::placeholder {
+  color: #748da6;
+  opacity: 0.9;
+}
+
+/* Le texte redevient sombre ou s'adapte au thème dès que l'on commence à taper */
+.minimal-input:focus {
+  color: var(--text-todo);
+}
+
+
+/* ==========================================================================
+   5. COMPOSANT DE CRÉATION DE DOSSIER GLOBAL (En haut de page)
+   ========================================================================== */
+
+.create-project-zone {
+  max-width: 400px;
+  margin: 20px auto 30px auto; /* Espacement équilibré par rapport aux cartes situées en dessous */
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Nettoyage de la bordure du bouton "+" à l'intérieur du mat-form-field outline */
+.create-project-zone button[matSuffix] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.add-btn {
+  color: #3f51b5 !important;
+}
+
+.add-btn[disabled] {
+  color: #c0c0c0 !important;
+}
+
+mat-form-field .mat-mdc-form-field-input-control {
+  padding-left: 1rem !important; 
+}

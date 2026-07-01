@@ -1,0 +1,50 @@
+<div class="todo-container">
+  <div class="create-project-zone">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Créer un nouveau projet / dossier</mat-label>
+      <input matInput [(ngModel)]="todoSignal" (keyup.enter)="todoSignal().trim() && addTodo()">
+      <button matSuffix mat-icon-button class="add-btn" [disabled]="!todoSignal().trim()" (click)="addTodo()">
+        <mat-icon>add_circle</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  @for (todo of todos(); track todo.id) {
+    <div class="project-card">
+      
+      <div class="project-header">
+        <div class="header-main">
+          <h2 class="project-title">{{ todo.title | uppercase }}</h2>
+          <button mat-icon-button class="delete-project-btn" (click)="deleteTodo(todo)">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="project-body">
+        
+        @for (subTodo of todo.subTodos; track subTodo.id) {
+          <div class="task-row" [ngClass]="{ 'task-done': (subTodo.completed === 1) }">
+            <mat-checkbox [checked]="(subTodo.completed === 1)" (change)="clickedSubTodo(todo, subTodo)" class="task-checkbox">
+              <span class="task-label">{{ subTodo.title }}</span>
+            </mat-checkbox>
+            <button mat-icon-button class="delete-task-btn" (click)="deleteSubTodo(todo, subTodo)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        }
+
+        <div class="add-task-row">
+          <span class="plus-icon">+</span>
+          <input 
+            type="text" 
+            [ngModel]="todo.newSubTodoText || ''"
+            (ngModelChange)="todo.newSubTodoText = $event"
+            placeholder="Ajouter une tâche" 
+            (keyup.enter)="addSubTodo(todo)"
+            class="minimal-input">
+        </div>
+      </div>
+    </div>
+  }
+</div>

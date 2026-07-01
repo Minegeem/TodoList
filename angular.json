@@ -2,11 +2,12 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "665eeb2d-fa20-40c2-89cf-0298aafa292c"
   },
   "newProjectRoot": "projects",
   "projects": {
-    "first-appweb": {
+    "todoListweb": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -54,12 +55,15 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
-              "buildTarget": "first-appweb:build:production"
+              "buildTarget": "todoListweb:build:production"
             },
             "development": {
-              "buildTarget": "first-appweb:build:development"
+              "buildTarget": "todoListweb:build:development"
             }
           },
           "defaultConfiguration": "development"

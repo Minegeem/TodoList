@@ -1,0 +1,97 @@
+<div class="schedule-container">
+  <mat-card class="schedule-card">
+    
+    @if (!scheduleUrl()) {
+      <div class="url-dropzone">
+        <mat-icon class="upload-icon">link</mat-icon>
+        <h2>Configurez votre emploi du temps</h2>
+        <div class="url-input-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Lien URL du fichier .ics</mat-label>
+            <input matInput [(ngModel)]="urlInputSignal" placeholder="https://..." (keyup.enter)="saveUrl()">
+            <button matSuffix mat-icon-button (click)="saveUrl()"><mat-icon>check_circle</mat-icon></button>
+          </mat-form-field>
+        </div>
+      </div>
+    } 
+    @else {
+      <div class="schedule-viewer">
+        
+        <div class="viewer-header">
+          <div class="header-left">
+            <mat-button-toggle-group [ngModel]="viewMode()" (ngModelChange)="viewMode.set($event)">
+              <mat-button-toggle value="day">Jour</mat-button-toggle>
+              <mat-button-toggle value="week">Semaine</mat-button-toggle>
+            </mat-button-toggle-group>
+          </div>
+
+          <div class="header-center">
+            <button mat-icon-button (click)="navigate('prev')"><mat-icon>chevron_left</mat-icon></button>
+            <span class="date-label">
+              @if (viewMode() === 'day') {
+                {{ currentDate() | date:'EEEE dd MMMM' }}
+              } @else {
+                Semaine du {{ weekDays()[0].date | date:'dd/MM' }} au {{ weekDays()[4].date | date:'dd/MM' }}
+              }
+            </span>
+            <button mat-icon-button (click)="navigate('next')"><mat-icon>chevron_right</mat-icon></button>
+          </div>
+
+          <button mat-icon-button color="warn" (click)="clearSchedule()" title="Changer d'URL">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+        
+        @if (viewMode() === 'day') {
+          <div class="events-timeline">
+            @if (dayEvents().length === 0) {
+              <p class="no-events">Aucun cours aujourd'hui ! 🙌</p>
+            } @else {
+              @for (event of dayEvents(); track event) {
+                <div class="event-item">
+                  <div class="event-time-box">
+                    <span class="event-hours">{{ event.start | date:'HH:mm' }}</span>
+                    <span class="event-divider">-</span>
+                    <span class="event-hours">{{ event.end | date:'HH:mm' }}</span>
+                  </div>
+                  <div class="event-details">
+                    <h4 class="event-title">{{ event.summary }}</h4>
+                    <div class="event-meta"><mat-icon>location_on</mat-icon><span>{{ event.location }}</span></div>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        }
+
+       @if (viewMode() === 'week') {
+        <mat-tab-group animationDuration="300ms" class="compact-tabs">
+            @for (day of weekDays(); track day.trackId) {
+            <mat-tab [label]="((day.date | date:'EEE dd') ?? '')">
+                <div class="events-timeline tab-content">
+                @if (day.events.length === 0) {
+                    <p class="no-events">Aucun cours pour ce jour.</p>
+                } @else {
+                    @for (event of day.events; track event) {
+                    <div class="event-item text-week-view">
+                        <div class="event-time-box compact-time">
+                        <span>{{ event.start | date:'HH:mm' }}</span>
+                        </div>
+                        <div class="event-details">
+                        <h4 class="event-title">{{ event.summary }}</h4>
+                        <div class="event-meta"><mat-icon>location_on</mat-icon><span>{{ event.location }}</span></div>
+                        </div>
+                    </div>
+                    }
+                }
+                </div>
+            </mat-tab>
+            }
+        </mat-tab-group>
+        }
+
+      </div>
+    }
+
+  </mat-card>
+</div>
