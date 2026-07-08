@@ -2,7 +2,10 @@
   <div class="create-project-zone">
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Créer un nouveau projet / dossier</mat-label>
-      <input matInput [(ngModel)]="todoSignal" (keyup.enter)="todoSignal().trim() && addTodo()">
+      <input matInput 
+        [ngModel]="todoSignal()" 
+        (ngModelChange)="todoSignal.set($event)"
+        (keydown.enter)="addTodo()">
       <button matSuffix mat-icon-button class="add-btn" [disabled]="!todoSignal().trim()" (click)="addTodo()">
         <mat-icon>add_circle</mat-icon>
       </button>
@@ -41,7 +44,7 @@
             [ngModel]="todo.newSubTodoText || ''"
             (ngModelChange)="todo.newSubTodoText = $event"
             placeholder="Ajouter une tâche" 
-            (keyup.enter)="addSubTodo(todo)"
+            (keydown.enter)="addSubTodo(todo)"
             class="minimal-input">
         </div>
       </div>

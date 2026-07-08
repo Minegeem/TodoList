@@ -117,3 +117,92 @@ body.dark-theme .create-project-zone .mdc-floating-label,
 body.dark-theme .create-project-zone .mdc-floating-label span {
   color: rgba(255, 255, 255, 0.7) !important; /* Blanc légèrement transparent pour le placeholder */
 }
+
+
+@media (max-width: 600px) {
+
+  /* Navbar */
+  .header-container {
+    padding: 10px 12px;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+
+  .brand h1 {
+    font-size: 14px;
+  }
+
+  /* Todo container */
+  .todo-container {
+    max-width: 100%;
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+
+  .create-project-zone {
+    max-width: 100%;
+    margin: 12px auto 20px auto;
+  }
+
+  /* Empêche le bouton + de déborder */
+  .full-width {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .full-width .mat-mdc-form-field-flex {
+    overflow: hidden;
+  }
+
+  /* Cartes projet */
+  .project-header {
+    padding: 14px 16px;
+  }
+
+  .project-title {
+    font-size: 16px;
+  }
+
+  .task-row {
+    padding: 12px 16px;
+  }
+
+  .task-label {
+    font-size: 14px;
+  }
+
+  .add-task-row {
+    padding: 12px 16px;
+  }
+
+  /* Schedule */
+  .schedule-container {
+    max-width: 100%;
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+
+  .schedule-card {
+    padding: 16px;
+  }
+
+  .date-label {
+    font-size: 13px;
+    min-width: 120px;
+  }
+
+  .event-time-box {
+    min-width: 60px;
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+
+  .event-title {
+    font-size: 13px;
+  }
+}
